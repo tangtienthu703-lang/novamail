@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaMail Enterprise — Bộ Danh Sách Biến Thể Mail 8.000 – 10.000 Địa Chỉ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230284c7'/><text x='32' y='44' font-size='36' font-weight='bold' text-anchor='middle' fill='white'>N</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #020617;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      overflow-x: hidden;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-vip {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.84), rgba(2, 6, 23, 0.94));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+    .card-hover {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 24px 60px -15px rgba(14, 165, 233, 0.32);
+    }
+    .hero-glow {
+      box-shadow:
+        0 0 80px -20px rgba(56, 189, 248, 0.4),
+        0 0 120px -30px rgba(99, 102, 241, 0.35);
+    }
+    .shimmer-border {
+      position: relative;
+    }
+    .shimmer-border::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.65), rgba(99, 102, 241, 0.35), rgba(16, 185, 129, 0.55));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 30%;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      border: 3px solid #f8fafc;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.95);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    #musicVolumeSlider::-webkit-slider-thumb {
+      width: 14px;
+      height: 14px;
+      border: 2px solid #f8fafc;
+    }
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.06); }
+    }
+    .animate-orb {
+      animation: pulseSlow 8s ease-in-out infinite;
+    }
+    @keyframes musicBar {
+      0%, 100% { height: 4px; }
+      -30% { height: 14px; }
+    }
+    .music-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      animation: musicBar 0.8s ease-in-out infinite;
+    }
+    .music-paused .music-bar {
+      animation-play-state: paused;
+      height: 4px !important;
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Intro Welcome Overlay -->
+  <div id="introOverlay" class="fixed inset-0 z-[70] bg-slate-950/95 backdrop-blur-2xl flex items-center justify-center p-4 transition-opacity duration-300">
+    <div class="max-w-md w-full glass-vip shimmer-border rounded-3xl p-7 sm:p-8 text-center space-y-5">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-700 flex items-center justify-center font-extrabold text-white text-2xl shadow-lg shadow-cyan-500/30">
+        N
+      </div>
+      <div class="space-y-1.5">
+        <span class="text-[11px] font-mono-code uppercase tracking-widest text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full">
+          NovaMail Enterprise Terminal
+        </span>
+        <h2 class="text-2xl font-extrabold text-white pt-2">Chào mừng tới NovaMail</h2>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Danh sách biến thể Mail 8.000 – 10.000 địa chỉ • Giá từ 40.000đ – 80.000đ • Bật nhạc nền để trải nghiệm trọn vẹn không gian.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <button type="button" onclick="enterSiteWithMusic()" class="flex-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 hover:brightness-110 text-slate-950 font-extrabold py-3.5 px-5 rounded-xl transition shadow-lg shadow-cyan-500/25 text-sm">
+          🎵 Vào web & Bật nhạc và khám phá và trải nghiệm dịch vụ
+        </button>
+        <button type="button" onclick="enterSiteWithoutMusic()" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold py-3.5 px-4 rounded-xl transition text-sm">
+          Tắt nhạc
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Login / Profile Modal -->
+  <div id="authModal" class="fixed inset-0 z-[65] hidden bg-slate-950/80 backdrop-blur-md items-center justify-center p-4">
+    <div class="max-w-md w-full glass-vip shimmer-border rounded-3xl p-6 sm:p-7 space-y-5 relative">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-mono-code uppercase tracking-widest text-cyan-400">NovaMail Account</span>
+          <h3 class="text-xl font-extrabold text-white mt-0.5">Đăng nhập thành viên</h3>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-white text-xl leading-none px-2">✕</button>
+      </div>
+
+      <form id="loginAccountForm" onsubmit="handleAccountLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Tên hiển thị / @Telegram *</label>
+          <input type="text" id="loginNameInput" required placeholder="Ví dụ: Tiến Thư hoặc @novamails"
+            class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:border-cyan-400 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Email đăng nhập *</label>
+          <input type="email" id="loginEmailInput" required placeholder="ban@gmail.com"
+            class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:border-cyan-400 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Mã pin / Mật khẩu (tùy chọn)</label>
+          <input type="password" id="loginPassInput" placeholder="••••••"
+            class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:border-cyan-400 outline-none">
+        </div>
+        <button type="submit"
+          class="w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 hover:brightness-110 text-slate-950 font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-cyan-500/25 text-sm">
+          Đăng nhập & Tự điền form
+        </button>
+      </form>
+
+      <div id="loggedInBox" class="hidden space-y-4 text-sm">
+        <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 space-y-1">
+          <div class="text-xs text-emerald-300 font-mono-code">ĐANG ĐĂNG NHẬP VÀO TÀI KHOẢN</div>
+          <div id="activeUserName" class="text-base font-extrabold text-white"></div>
+          <div id="activeUserEmail" class="text-xs text-slate-300 font-mono-code"></div>
+        </div>
+        <button type="button" onclick="handleAccountLogout()"
+          class="w-full bg-slate-800 hover:bg-rose-950/70 text-rose-300 border border-rose-500/30 font-bold py-3 rounded-xl transition text-xs">
+          Đăng xuất tài khoản
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Music Audio Element -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Ambient Light Orbs -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="animate-orb absolute -top-40 -left-32 w-[560px] h-[560px] bg-cyan-500/15 rounded-full blur-[160px]"></div>
+    <div class="animate-orb absolute top-1/4 -right-40 w-[560px] h-[560px] bg-blue-600/15 rounded-full blur-[170px]" style="animation-delay: 2s;"></div>
+    <div class="animate-orb absolute -bottom-40 left-1/3 w-[520px] h-[520px] bg-indigo-600/15 rounded-full blur-[160px]" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Top Grand Opening Sale Strip -->
+  <div id="topBanner" class="relative z-30 bg-gradient-to-r from-rose-950 via-amber-950/90 to-rose-950 border-b border-amber-500/30 text-xs py-2.5 px-4 text-center text-amber-100">
+    <span class="inline-flex flex-wrap items-center justify-center gap-2">
+      <span id="bannerBadge" class="px-2.5 py-0.5 rounded bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-mono-code font-extrabold">
+        🎉 SALE -25% KHAI TRƯƠNG
+      </span>
+      <span id="bannerText">
+        Danh sách biến thể Mail quy mô <strong class="text-cyan-300">8.000 – 10.000 địa chỉ</strong> giá sale chỉ <strong class="text-amber-300">40.000đ – 80.000đ</strong> • Tham gia Telegram <a href="https://t.me/novamails" target="_blank" rel="noopener" onclick="unlockTelegramGift()" class="text-sky-300 underline font-bold">@novamails</a> giảm thêm <strong class="text-emerald-300">25%</strong>!
+      </span>
+    </span>
+  </div>
+
+  <!-- Mục thông báo -->
+  <section id="thong-bao" class="relative z-20 px-4 sm:px-6 pt-5 max-w-7xl mx-auto">
+    <div class="glass-vip shimmer-border rounded-2xl p-5 sm:p-6 flex items-start sm:items-center gap-4">
+      <div class="w-11 h-11 shrink-0 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-xl">📢</div>
+      <div class="space-y-1">
+        <div class="text-[11px] font-mono-code uppercase tracking-widest text-amber-300 font-bold">Thông báo</div>
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+          Chương trình sale sẽ kéo dài tới <strong class="text-amber-300">ngày 25/12</strong> và sẽ kết thúc sau ngày này. Mọi người nhanh chóng chốt các gói để được giá ưu đãi nhất nhé!! 🔥
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-2xl border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-700 flex items-center justify-center font-extrabold text-white text-xl shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition">
+          N
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-xl tracking-tight text-white">NovaMail</span>
+            <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border border-cyan-400/30">
+              8K–10K LIST
+            </span>
+          </div>
+          <span class="text-[11px] font-medium tracking-wider text-slate-400 block -mt-0.5">Gmail Alias & List Generator</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#cong-nghe" class="hover:text-cyan-400 transition">Đặc điểm list mail</a>
+        <a href="#quy-trinh" class="hover:text-cyan-400 transition">Quy trình nhận file</a>
+        <a href="#bang-gia" class="hover:text-amber-300 transition flex items-center gap-1.5">
+          <span>Bảng giá 22K–53K</span>
+          <span id="navDiscountTag" class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold">-25%</span>
+        </a>
+        <a href="#faq" class="hover:text-cyan-300 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div id="joinedBadge" class="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs font-mono-code text-emerald-300">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span>Đã tham gia:</span>
+          <strong id="visitorCount" class="text-white font-extrabold">...</strong>
+        </div>
+
+        <button type="button" id="authHeaderBtn" onclick="openAuthModal()"
+          class="hidden sm:inline-flex items-center gap-2 text-xs font-bold text-slate-200 hover:text-cyan-300 bg-slate-900 hover:bg-slate-800 border border-slate-700/80 px-4 py-2.5 rounded-xl transition">
+          <span>🔐</span>
+          <span id="authHeaderLabel">Đăng nhập</span>
+        </button>
+
+        <a href="https://t.me/novamails" target="_blank" rel="noopener" onclick="unlockTelegramGift()"
+          class="hidden md:inline-flex items-center gap-2 text-xs font-semibold text-sky-300 hover:text-white bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 px-4 py-2.5 rounded-xl transition">
+          <span>✈️</span>
+          <span>@novamails (-25%)</span>
+        </a>
+        <a href="#bang-gia"
+          class="bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 hover:brightness-110 text-slate-950 font-extrabold text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-cyan-500/25">
+          Xem bảng giá
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative z-10 pt-14 pb-24 md:pt-20 md:pb-28 border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Hero Content -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-xs font-semibold mb-6 shadow-inner">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+          </span>
+          <span id="heroBadgeText" class="text-amber-300 tracking-wide">DANH SÁCH BIẾN THỂ 8.000 – 10.000 MAIL • GIÁ 40.000đ – 80.000đ</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight mb-6">
+          Bộ danh sách <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-400">8.000 – 10.000 biến thể Mail</span> chỉ từ <span id="heroSaleHighlight" class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-rose-400">40.000đ</span>
+        </h1>
+
+        <p class="text-slate-400 text-lg sm:text-xl mb-9 leading-relaxed max-w-2xl">
+          Tạo sẵn danh sách biến thể dấu chấm sạch đẹp theo yêu cầu (tầm <strong class="text-slate-200">8.000 – 10.000 địa chỉ</strong>), xuất file <strong class="text-slate-200 font-mono-code">.txt / .csv</strong> gọn nhẹ, tiện đổ vào tool, danh sách chiến dịch hoặc quản lý tập trung về hộp thư chính.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 mb-12">
+          <a href="#bang-gia"
+            class="bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:brightness-110 text-slate-950 font-extrabold px-7 py-4 rounded-2xl transition shadow-xl shadow-amber-500/25 flex items-center gap-2.5">
+            <span>Xem bảng giá & ưu đãi</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="https://t.me/novamails" target="_blank" rel="noopener" onclick="unlockTelegramGift()"
+            class="glass-vip hover:bg-slate-800/80 text-sky-300 font-bold px-6 py-4 rounded-2xl transition flex items-center gap-2 border border-sky-500/30">
+            <span>✈️ Tham gia Telegram giảm thêm 25%</span>
+          </a>
+        </div>
+
+        <!-- VIP Key Metrics -->
+        <div class="grid grid-cols-3 gap-4 pt-7 border-t border-slate-800/80 max-w-xl">
+          <div>
+            <div id="heroStatDiscount" class="text-2xl sm:text-3xl font-extrabold text-amber-400">-25%</div>
+            <div id="heroStatDiscountSub" class="text-xs text-slate-400 mt-1">Khai trương (Tele thêm -25%)</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400">8K – 10K</div>
+            <div class="text-xs text-slate-400 mt-1">Biến thể / mỗi đợt tạo</div>
+          </div>
+          <div>
+            <div id="heroStatStartPrice" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">40.000đ</div>
+            <div class="text-xs text-slate-400 mt-1">Khởi điểm trọn gói</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right VIP Interactive Cluster Console + Live Alias Demo -->
+      <div class="lg:col-span-5">
+        <div class="glass-vip shimmer-border hero-glow rounded-3xl p-6 sm:p-8 relative">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-800/90">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <span class="text-xs font-mono-code text-slate-400 ml-2">alias-list-8k-10k.txt</span>
+            </div>
+            <span id="consolePromoBadge" class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold">
+              SALE -25% ACTIVE
+            </span>
+          </div>
+
+          <div class="mb-6">
+            <div class="flex justify-between items-end mb-3">
+              <span class="text-sm text-slate-400">Số lượng biến thể tạo:</span>
+              <span id="mailCountLabel" class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono-code">8.000 Mail</span>
+            </div>
+            <input type="range" id="mailSlider" min="8000" max="10000" step="500" value="8000"
+              class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+            <div class="flex justify-between text-xs font-mono-code text-slate-500 mt-2.5">
+              <span>8.000</span>
+              <span>9.000</span>
+              <span>10.000</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="bg-slate-950/90 p-4 rounded-2xl border border-amber-500/30">
+              <div id="estPriceLabel" class="text-[11px] text-slate-400 mb-1">Giá sale (-25%)</div>
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span id="estSalePrice" class="text-xl font-extrabold text-amber-400 font-mono-code">40.000đ</span>
+                <span id="estOrigPrice" class="text-xs text-slate-500 line-through font-mono-code">53.500đ</span>
+              </div>
+            </div>
+            <div class="bg-slate-950/90 p-4 rounded-2xl border border-slate-800/90">
+              <div class="text-[11px] text-slate-400 mb-1">Định dạng xuất</div>
+              <div class="text-xl font-bold text-cyan-400 font-mono-code">.TXT / .CSV</div>
+            </div>
+          </div>
+
+          <!-- Live 5-Alias Generator Input -->
+          <div class="mb-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="sampleGmailInput" class="text-[11px] font-mono-code text-slate-400">Sinh thử 5 biến thể từ Gmail của bạn:</label>
+              <button type="button" onclick="copySampleAliases()" class="text-[11px] text-cyan-400 hover:underline font-semibold">📋 Copy 5 mẫu</button>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="sampleGmailInput" value="nguyenvanan123@gmail.com" placeholder="tenban@gmail.com"
+                oninput="generateSampleAliases()"
+                class="flex-1 px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs font-mono-code text-white placeholder-slate-500 focus:border-cyan-400 outline-none">
+              <button type="button" onclick="generateSampleAliases()" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold transition">
+                Tạo thử
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800/90 mb-5 font-mono-code text-xs text-slate-300 space-y-1">
+            <div class="text-slate-500 mb-1.5"># Mẫu 5 biến thể (<span id="cmdCount" class="text-cyan-400">8000</span> dòng • <span id="cmdDiscount" class="text-amber-400">25%</span>)</div>
+            <div id="sampleAliasList" class="space-y-1 text-slate-200"></div>
+            <div id="simLogLine2" class="text-emerald-400 pt-1.5">✓ Sẵn sàng xuất danh sách 8.000 biến thể sạch không trùng.</div>
+          </div>
+
+          <button onclick="runSimulation()" id="simBtn"
+            class="w-full bg-gradient-to-r from-cyan-500/20 to-blue-600/20 hover:from-cyan-400 hover:to-blue-600 text-cyan-300 hover:text-slate-950 font-bold py-3.5 rounded-xl border border-cyan-400/40 transition duration-200 flex items-center justify-center gap-2">
+            <span>▶ Kiểm tra bản mẫu danh sách</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Architecture Section -->
+  <section id="cong-nghe" class="relative z-10 py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-cyan-400 font-mono-code text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25">
+        Alias List Features
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-4 mb-4">Đặc điểm bộ danh sách 8.000 – 10.000 biến thể Mail</h2>
+      <p class="text-slate-400">Tối ưu cho việc tạo danh sách địa chỉ số lượng lớn nhanh chóng, gọn nhẹ và dễ sử dụng.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass-vip card-hover p-7 rounded-3xl">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl mb-5">🔢</div>
+        <h3 class="text-xl font-bold mb-2.5">Quy mô 8.000 – 10.000 biến thể</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Sinh danh sách biến thể dấu chấm số lượng lớn tự động, đáp ứng các đợt chạy thử nghiệm hoặc chiến dịch cần nhiều địa chỉ.</p>
+      </div>
+
+      <div class="glass-vip card-hover p-7 rounded-3xl">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-5">📄</div>
+        <h3 class="text-xl font-bold mb-2.5">File .TXT / .CSV sạch, dễ lọc</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Mỗi dòng một địa chỉ chuẩn chỉnh, loại bỏ ký tự thừa và dòng trùng lặp để bạn dễ import vào tool, bảng tính hoặc script.</p>
+      </div>
+
+      <div class="glass-vip card-hover p-7 rounded-3xl">
+        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl mb-5">📥</div>
+        <h3 class="text-xl font-bold mb-2.5">Tiện gom về một hộp thư</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Các biến thể dấu chấm của địa chỉ Gmail gốc giúp bạn dễ theo dõi thông báo tập trung mà không phải quản lý hàng nghìn tài khoản rời.</p>
+      </div>
+
+      <div class="glass-vip card-hover p-7 rounded-3xl">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl mb-5">✂️</div>
+        <h3 class="text-xl font-bold mb-2.5">Hỗ trợ chia lô theo yêu cầu</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Có thể tách file thành nhiều phần nhỏ (ví dụ mỗi file 1.000 hoặc 2.000 địa chỉ) để bạn dùng dần theo từng ca làm việc.</p>
+      </div>
+
+      <div class="glass-vip card-hover p-7 rounded-3xl">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl mb-5">🏷️</div>
+        <h3 class="text-xl font-bold mb-2.5">Chi phí tiết kiệm 40.000đ – 80.000đ</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Mức giá trọn gói dễ tiếp cận chỉ từ 40.000đ đến tối đa 80.000đ, có thể giảm thêm 25% khi tham gia nhóm Telegram.</p>
+      </div>
+
+      <div class="glass-vip card-hover p-7 rounded-3xl">
+        <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xl mb-5">✈️</div>
+        <h3 class="text-xl font-bold mb-2.5">Hỗ trợ nhanh qua Telegram</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Nhận file, yêu cầu định dạng hoặc hỗ trợ xuất lại nếu file lỗi trực tiếp tại nhóm Telegram <strong class="text-sky-300">@novamails</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Deployment Flow -->
+  <section id="quy-trinh" class="relative z-10 py-20 px-4 sm:px-6 border-y border-slate-800/70 bg-slate-900/30">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-cyan-400 font-mono-code text-xs font-bold uppercase tracking-widest">Fast Delivery</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Quy trình nhận danh sách trong 3 bước</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="glass-vip p-7 rounded-3xl relative">
+          <span class="text-4xl font-extrabold text-cyan-500/20 font-mono-code absolute top-5 right-6">01</span>
+          <div class="text-xs font-mono-code text-cyan-400 mb-2">BƯỚC 01</div>
+          <h3 class="text-lg font-bold text-white mb-2">Vào Telegram nhận ưu đãi</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Bấm tham gia nhóm Telegram <a href="https://t.me/novamails" target="_blank" rel="noopener" onclick="unlockTelegramGift()" class="text-sky-400 underline font-semibold">@novamails</a> để được giảm thêm <strong class="text-emerald-300">25%</strong> cho các gói biến thể Mail.</p>
+        </div>
+
+        <div class="glass-vip p-7 rounded-3xl relative">
+          <span class="text-4xl font-extrabold text-cyan-500/20 font-mono-code absolute top-5 right-6">02</span>
+          <div class="text-xs font-mono-code text-cyan-400 mb-2">BƯỚC 02</div>
+          <h3 class="text-lg font-bold text-white mb-2">Chọn quy mô 8K – 10K</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Chọn gói phù hợp và gửi form kèm địa chỉ / yêu cầu danh sách bạn muốn tạo.</p>
+        </div>
+
+        <div class="glass-vip p-7 rounded-3xl relative">
+          <span class="text-4xl font-extrabold text-cyan-500/20 font-mono-code absolute top-5 right-6">03</span>
+          <div class="text-xs font-mono-code text-cyan-400 mb-2">BƯỚC 03</div>
+          <h3 class="text-lg font-bold text-white mb-2">Nhận file .TXT / .CSV nhanh chóng</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Nhận file danh sách 8.000 – 10.000 biến thể qua Email hoặc Telegram và được hỗ trợ xuất lại nếu có lỗi file.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP Pricing Tiers -->
+  <section id="bang-gia" class="relative z-10 py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <div id="pricingTag" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 font-mono-code text-xs font-bold uppercase tracking-wider mb-3">
+        🔥 SALE -25% KHAI TRƯƠNG • THAM GIA TELEGRAM GIẢM THÊM 25%
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Bảng giá gói danh sách biến thể Mail (40.000đ – 80.000đ)</h2>
+      <p class="text-slate-400">Trọn gói chỉ từ <strong class="text-amber-300">40.000đ</strong> đến tối đa <strong class="text-amber-300">80.000đ</strong> cho quy mô <strong class="text-cyan-300">8.000 – 10.000 biến thể</strong>. <strong class="text-sky-300">Tham gia nhóm Telegram @novamails</strong> để được giảm thêm <strong class="text-emerald-300">25%</strong>!</p>
+    </div>
+
+    <!-- Telegram Join Gate (ưu đãi giảm thêm 25%) -->
+    <div class="max-w-2xl mx-auto mb-14">
+      <div class="glass-vip shimmer-border rounded-2xl p-5 sm:p-6 space-y-4">
+        <div id="telegramGateBox" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-sky-950/40 border border-sky-500/30">
+          <div class="space-y-1">
+            <div class="text-xs font-mono-code uppercase tracking-wider text-sky-300 font-bold">
+              Bước 1: Tham gia nhóm Telegram để giảm thêm 25%
+            </div>
+            <p id="telegramGateDesc" class="text-xs text-slate-300 leading-relaxed">
+              Vào nhóm <strong class="text-white">https://t.me/novamails</strong> và bấm tham gia để được giảm thêm <strong class="text-emerald-300">25%</strong> trên giá đã trừ sale khai trương.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="copyText('https://t.me/novamails', 'Đã sao chép link nhóm https://t.me/novamails!')"
+              class="bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-500/30 font-semibold px-3 py-2.5 rounded-xl transition text-xs"
+              title="Sao chép link Telegram"
+            >
+              📋 Copy Link
+            </button>
+            <a
+              id="joinTelegramBtn"
+              href="https://t.me/novamails"
+              target="_blank"
+              rel="noopener"
+              onclick="unlockTelegramGift()"
+              class="bg-gradient-to-r from-sky-400 to-blue-600 hover:brightness-110 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl transition shadow-lg shadow-sky-500/25 text-xs whitespace-nowrap text-center"
+            >
+              ✈️ Tham gia Telegram
+            </a>
+          </div>
+        </div>
+
+        <div id="unlockedCodeBox" class="hidden p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs text-emerald-200">
+          🔓 Đã áp dụng ưu đãi Telegram: giảm thêm <strong class="text-emerald-300">25%</strong> trên giá đã trừ sale. Bảng giá bên dưới đã được cập nhật!
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+      <!-- Plan 1 -->
+      <div class="glass-vip card-hover p-8 rounded-3xl flex flex-col justify-between relative">
+        <div class="discount-badge absolute top-5 right-5 bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-mono-code font-bold px-2.5 py-1 rounded-lg">-25%</div>
+        <div>
+          <div class="mb-2"><span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 font-medium">Starter List</span></div>
+          <h3 class="text-2xl font-extrabold text-white mt-3">8.000 Biến thể Mail</h3>
+          <p class="text-sm text-slate-400 mt-1 mb-5">Phù hợp tạo danh sách biến thể cơ bản & dùng thử.</p>
+          <div class="pb-6 mb-6 border-b border-slate-800">
+            <div class="text-sm text-slate-500 line-through font-mono-code">Giá gốc: 53.500đ</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="price5k" class="text-4xl font-extrabold text-amber-400">40.000đ</span>
+              <span class="text-xs text-slate-400">/ trọn gói</span>
+            </div>
+            <div id="sub5k" class="text-xs text-emerald-400 mt-1">8.000 địa chỉ biến thể (Tiết kiệm 13.500đ)</div>
+          </div>
+          <ul class="space-y-3.5 text-sm text-slate-300 mb-8">
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Sinh đủ 8.000 biến thể dấu chấm</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Xuất file .TXT / .CSV sạch không trùng</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Gửi nhanh qua Email hoặc Telegram</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Hỗ trợ tách file theo từng lô nhỏ</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Hỗ trợ kỹ thuật qua Telegram 24/7</li>
+          </ul>
+        </div>
+        <a href="#dang-ky" onclick="selectPackageByTier('starter')" class="w-full block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl transition">Đăng ký gói 8.000 Biến thể</a>
+      </div>
+
+      <!-- Plan 2 -->
+      <div class="bg-gradient-to-b from-blue-950/95 via-slate-900 to-slate-950 border-2 border-cyan-400 p-8 rounded-3xl flex flex-col justify-between relative shadow-2xl shadow-cyan-900/30">
+        <div id="popularPill" class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 text-xs font-extrabold px-4 py-1 rounded-full tracking-wide shadow-lg whitespace-nowrap">🔥 BÁN CHẠY NHẤT • GIẢM 25%</div>
+        <div class="discount-badge absolute top-5 right-5 bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-mono-code font-bold px-2.5 py-1 rounded-lg">-25%</div>
+        <div>
+          <div class="mb-2"><span class="text-xs px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold">Plus List</span></div>
+          <h3 class="text-2xl font-extrabold text-white mt-3">9.000 Biến thể <span class="text-sm font-bold text-emerald-400">(+1.000)</span></h3>
+          <p class="text-sm text-slate-300 mt-1 mb-5">Tổng nhận 10.000 biến thể với mức giá tối ưu nhất.</p>
+          <div class="pb-6 mb-6 border-b border-cyan-800/50">
+            <div class="text-sm text-slate-400 line-through font-mono-code">Giá gốc: 80.000đ</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="price12k" class="text-4xl font-extrabold text-amber-300">60.000đ</span>
+              <span class="text-xs text-slate-300">/ trọn gói</span>
+            </div>
+            <div id="sub12k" class="text-xs text-emerald-400 mt-1">9.000 + 1.000 biến thể (Tiết kiệm 20.000đ)</div>
+          </div>
+          <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
+            <li class="flex items-center gap-2.5"><span class="text-cyan-400">✔</span> Tặng thêm +1.000 biến thể khai trương</li>
+            <li class="flex items-center gap-2.5"><span class="text-cyan-400">✔</span> Kiểm tra lọc trùng trước khi giao</li>
+            <li class="flex items-center gap-2.5"><span class="text-cyan-400">✔</span> Hỗ trợ chia file theo từng lô nhỏ</li>
+            <li class="flex items-center gap-2.5"><span class="text-cyan-400">✔</span> Định dạng .TXT / .CSV gọn nhẹ</li>
+            <li class="flex items-center gap-2.5"><span class="text-cyan-400">✔</span> Hỗ trợ ưu tiên 1-1 trên Telegram</li>
+          </ul>
+        </div>
+        <a href="#dang-ky" onclick="selectPackageByTier('business')" class="w-full block text-center bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 hover:brightness-110 text-slate-950 font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-cyan-500/30">Đăng ký gói 9.000 Biến thể</a>
+      </div>
+
+      <!-- Plan 3 -->
+      <div class="glass-vip card-hover p-8 rounded-3xl flex flex-col justify-between relative">
+        <div class="discount-badge absolute top-5 right-5 bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-mono-code font-bold px-2.5 py-1 rounded-lg">-25%</div>
+        <div>
+          <div class="mb-2"><span class="text-xs px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-semibold">Max 10K List</span></div>
+          <h3 class="text-2xl font-extrabold text-white mt-3">10.000 Biến thể Mail</h3>
+          <p class="text-sm text-slate-400 mt-1 mb-5">Trọn lô 10.000 biến thể với mức giá trần chỉ 80.000đ.</p>
+          <div class="pb-6 mb-6 border-b border-slate-800">
+            <div class="text-sm text-slate-500 line-through font-mono-code">Giá gốc: 106.500đ</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="price20k" class="text-4xl font-extrabold text-amber-400">80.000đ</span>
+              <span class="text-xs text-slate-400">/ trọn gói</span>
+            </div>
+            <div id="sub20k" class="text-xs text-emerald-400 mt-1">Trọn bộ 10.000 biến thể (Tiết kiệm 26.500đ)</div>
+          </div>
+          <ul class="space-y-3.5 text-sm text-slate-300 mb-8">
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Bàn giao trọn lô 10.000 biến thể</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Hỗ trợ xuất file theo cấu trúc riêng</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Tách nhiều file nhỏ tiện import tool</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Hỗ trợ xuất lại nhanh nếu lỗi file</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span> Hỗ trợ kỹ thuật trực tiếp 24/7</li>
+          </ul>
+        </div>
+        <a href="#dang-ky" onclick="selectPackageByTier('enterprise')" class="w-full block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl transition">Đăng ký gói 10.000 Biến thể</a>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center text-xs text-slate-400">
+      * Sản phẩm là bộ danh sách biến thể địa chỉ email (tầm 8.000 – 10.000 biến thể/đợt tạo), giá từ 40.000đ đến tối đa 80.000đ. Vui lòng ghi rõ địa chỉ gốc hoặc yêu cầu xuất file trong phần ghi chú.
+    </div>
+  </section>
+
+  <!-- Commitment & Warranty Section -->
+  <section id="cam-ket" class="relative z-10 py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="glass-vip shimmer-border rounded-3xl p-7 sm:p-10">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-emerald-400 font-mono-code text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25">Cam kết & Bảo hành rõ ràng</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-3 mb-2">Bàn giao chuẩn xác — Hỗ trợ minh bạch</h2>
+        <p class="text-sm text-slate-400">Mọi bộ danh sách 8.000 – 10.000 biến thể đều được bàn giao rõ ràng và hỗ trợ đầy đủ.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 text-sm">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5">
+          <div class="text-cyan-400 font-bold mb-1.5">📦 Cách nhận file bàn giao</div>
+          <p class="text-slate-400 text-xs leading-relaxed">Xuất sẵn file <strong class="text-slate-200 font-mono-code">.TXT</strong> hoặc <strong class="text-slate-200 font-mono-code">.CSV</strong> gọn gàng, gửi trực tiếp qua Email bạn đăng ký hoặc nhắn qua Telegram <strong class="text-sky-400">@novamails</strong>.</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5">
+          <div class="text-amber-400 font-bold mb-1.5">⏱️ Thời gian giao hàng</div>
+          <p class="text-slate-400 text-xs leading-relaxed">Bàn giao nhanh trong <strong class="text-slate-200">3 – 10 phút</strong> sau khi xác nhận đơn; hỗ trợ chia lô nhỏ theo yêu cầu để dễ quản lý và nhập vào tool.</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5">
+          <div class="text-emerald-400 font-bold mb-1.5">🛡️ Chính sách hỗ trợ & xuất lại</div>
+          <p class="text-slate-400 text-xs leading-relaxed">Hỗ trợ <strong class="text-slate-200">xuất lại miễn phí</strong> nếu file bị lỗi định dạng hoặc thiếu số lượng cam kết; hỗ trợ trực tiếp qua nhóm Telegram 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section id="faq" class="relative z-10 py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-cyan-400 font-mono-code text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25">
+        Câu hỏi thường gặp
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">Giải đáp nhanh trước khi đặt gói</h2>
+    </div>
+
+    <div class="space-y-3.5" id="faqList">
+      <div class="glass-vip rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(0)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-cyan-300 transition">
+          <span>1. Biến thể dấu chấm của Gmail có cần tạo nhiều tài khoản riêng không?</span>
+          <span id="faqIcon0" class="text-cyan-400 font-mono-code text-lg">+</span>
+        </button>
+        <div id="faqBody0" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+          Không cần tạo từng tài khoản riêng. Các biến thể dấu chấm của cùng một địa chỉ Gmail gốc giúp bạn có nhiều địa chỉ biến thể sạch để quản lý danh sách hoặc theo dõi tập trung.
+        </div>
+      </div>
+
+      <div class="glass-vip rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-cyan-300 transition">
+          <span>2. Tôi sẽ nhận file ở định dạng nào và có chia lô nhỏ được không?</span>
+          <span id="faqIcon1" class="text-cyan-400 font-mono-code text-lg">+</span>
+        </button>
+        <div id="faqBody1" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+          File được xuất sẵn dạng <strong class="text-slate-200 font-mono-code">.TXT</strong> hoặc <strong class="text-slate-200 font-mono-code">.CSV</strong>, gửi qua Email hoặc Telegram. Bạn có thể ghi chú nếu muốn chia thành nhiều file nhỏ (ví dụ 1.000 hoặc 2.000 dòng/file).
+        </div>
+      </div>
+
+      <div class="glass-vip rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-cyan-300 transition">
+          <span>3. Làm sao để nhận ưu đãi giảm thêm 25% khi tham gia Telegram?</span>
+          <span id="faqIcon2" class="text-cyan-400 font-mono-code text-lg">+</span>
+        </button>
+        <div id="faqBody2" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+          Bạn chỉ cần bấm tham gia nhóm Telegram <strong class="text-sky-300">@novamails</strong> ở Bước 1, bảng giá sẽ tự động giảm thêm 25% (tính trên giá đã trừ sale khai trương 25%). Không cần nhập mã.
+        </div>
+      </div>
+
+      <div class="glass-vip rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-cyan-300 transition">
+          <span>4. Nếu file bị lỗi định dạng hoặc thiếu số lượng thì sao?</span>
+          <span id="faqIcon3" class="text-cyan-400 font-mono-code text-lg">+</span>
+        </button>
+        <div id="faqBody3" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+          NovaMail hỗ trợ xuất lại miễn phí nếu file gặp lỗi định dạng hoặc thiếu số lượng cam kết. Bạn chỉ cần nhắn trực tiếp qua nhóm Telegram <strong class="text-sky-300">@novamails</strong> kèm thông tin đơn hàng.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP Registration Form Section -->
+  <section id="dang-ky" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto glass-vip shimmer-border rounded-3xl overflow-hidden shadow-2xl grid lg:grid-cols-5">
+      <div class="lg:col-span-2 bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900 p-8 sm:p-10 text-white flex flex-col justify-between">
+        <div>
+          <span id="formBadge" class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold tracking-wider mb-4">🎉 ÁP DỤNG SALE 25%</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">Đăng ký nhận danh sách biến thể Mail</h2>
+          <p class="text-blue-100 text-sm leading-relaxed mb-8">Chọn gói quy mô 8.000 – 10.000 biến thể (giá 40.000đ – 80.000đ) và tham gia nhóm Telegram để được giảm thêm 25%. Hệ thống sẽ gửi thông tin tới quản trị viên để bàn giao ngay cho bạn.</p>
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <span class="text-lg">✉️</span>
+                <div>
+                  <div class="text-blue-200 text-xs">Email tiếp nhận đơn hàng</div>
+                  <div class="font-semibold">tangtienthu703@gmail.com</div>
+                </div>
+              </div>
+              <button type="button" onclick="copyText('tangtienthu703@gmail.com', 'Đã sao chép email tangtienthu703@gmail.com!')" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold transition">Copy</button>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <span class="text-lg">✈️</span>
+                <div>
+                  <div class="text-blue-200 text-xs">Nhóm hỗ trợ Telegram (Giảm thêm 25%)</div>
+                  <a href="https://t.me/novamails" target="_blank" rel="noopener" onclick="unlockTelegramGift()" class="font-semibold underline hover:text-cyan-200">https://t.me/novamails</a>
+                </div>
+              </div>
+              <button type="button" onclick="copyText('https://t.me/novamails', 'Đã sao chép link https://t.me/novamails!')" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold transition">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-10 pt-6 border-t border-white/20 text-xs text-blue-100">🔒 Cam kết bảo mật 100% thông tin khách hàng, giao file chuẩn & hỗ trợ nhanh.</div>
+      </div>
+
+      <div class="lg:col-span-3 bg-slate-950/90 p-8 sm:p-10">
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+        <form id="registerForm" action="https://formsubmit.co/tangtienthu703@gmail.com" method="POST" target="hidden_iframe" onsubmit="handleFormSubmit()" class="space-y-5">
+          <input type="hidden" name="_subject" value="🔥 Đơn đăng ký danh sách biến thể Mail mới từ NovaMail!">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" id="appliedDiscountHidden" name="Uu_Dai_Ap_Dung" value="Sale 25% (chưa tham gia Telegram)">
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Họ tên / Tên Telegram *</label>
+              <input type="text" id="customerNameInput" name="Khach_Hang" required placeholder="Nhập tên hoặc @username..." class="w-full px-4 py-3.5 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 outline-none transition">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Email nhận bàn giao *</label>
+              <input type="email" id="customerEmailInput" name="Email_Khach" required placeholder="nguyenvanan123@gmail.com" class="w-full px-4 py-3.5 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 outline-none transition">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Gói biến thể Mail</label>
+            <select id="packageSelect" name="Goi_Dich_Vu" class="w-full px-4 py-3.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 outline-none transition">
+              <option id="optStarter" value="Gói Starter - 8.000 Biến thể (Giảm 25%: 40.000đ)">Gói Starter — 8.000 Biến thể (40.000đ)</option>
+              <option id="optBusiness" value="Gói Plus - 9.000 Biến thể (Giảm 25%: 60.000đ)">Gói Plus — 9.000 Biến thể + 1.000 (60.000đ)</option>
+              <option id="optEnterprise" value="Gói Max - 10.000 Biến thể (Giảm 25%: 80.000đ)">Gói Max — 10.000 Biến thể (80.000đ)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Ghi chú yêu cầu thêm</label>
+              <button type="button" onclick="copyOrderSummary()" class="text-xs text-sky-400 hover:text-sky-300 font-semibold transition">
+                📋 Copy tóm tắt đơn cho Telegram
+              </button>
+            </div>
+            <textarea id="orderNoteInput" name="Ghi_Chu" rows="3" placeholder="Ví dụ: Tạo biến thể từ nguyenvanan123@gmail.com, xuất file .txt, gửi qua Telegram..." class="w-full px-4 py-3.5 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 outline-none transition"></textarea>
+          </div>
+
+          <div id="statusMessage" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+          <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:brightness-110 text-slate-950 font-extrabold py-4 rounded-xl transition shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2">
+            <span id="submitBtnText">Gửi đăng ký & Giữ ưu đãi Sale 25%</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Copy Notification -->
+  <div id="copyToast" class="fixed bottom-20 right-6 z-50 hidden bg-slate-900/95 text-emerald-300 border border-emerald-500/40 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-2xl"></div>
+
+  <!-- Floating Music Control + Volume Pill (Bottom Left) -->
+  <div class="fixed bottom-6 left-6 z-50 glass-vip px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-3 text-xs font-bold">
+    <button type="button" id="musicToggleBtn" onclick="toggleBackgroundMusic()" class="music-paused flex items-center gap-2.5 text-slate-200 hover:text-cyan-300 transition" title="Bật / Tắt nhạc nền">
+      <div class="flex items-end gap-0.5 h-3.5">
+        <span class="music-bar" style="animation-delay: 0s;"></span>
+        <span class="music-bar" style="animation-delay: 0.25s;"></span>
+        <span class="music-bar" style="animation-delay: 0.5s;"></span>
+      </div>
+      <span id="musicStatusText">Tự phát khi tương tác</span>
+    </button>
+    <input type="range" id="musicVolumeSlider" min="0" max="100" value="35" oninput="setMusicVolume(this.value)" title="Âm lượng nhạc nền" class="w-16 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+  </div>
+
+  <!-- Floating Telegram Support Pill (Bottom Right) -->
+  <a href="https://t.me/novamails" target="_blank" rel="noopener" onclick="unlockTelegramGift()" class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-white px-4 py-3 rounded-full shadow-2xl shadow-sky-500/40 flex items-center gap-2 font-bold text-sm transition hover:scale-105">
+    <span>✈️</span>
+    <span>Telegram (-25%)</span>
+  </a>
+
+  <!-- Liên kết tool miễn phí -->
+  <section id="lien-ket" class="relative z-10 px-4 sm:px-6 py-12 max-w-4xl mx-auto">
+    <div class="glass-vip shimmer-border rounded-3xl p-6 sm:p-8 text-center space-y-4">
+      <span class="text-cyan-400 font-mono-code text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25">Liên kết hữu ích</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white">Tool miễn phí dành cho bạn</h2>
+      <p class="text-sm text-slate-400 leading-relaxed">Ở đây có các tool miễn phí mọi người có thể tham khảo và sử dụng.</p>
+      <a href="https://www.darktoolvn.qd.je/" target="_blank" rel="noopener"
+        class="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 hover:brightness-110 text-slate-950 font-extrabold px-6 py-3 rounded-xl transition shadow-lg shadow-cyan-500/25 text-sm">
+        <span>🔗</span>
+        <span>https://www.darktoolvn.qd.je/</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-slate-950 py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 font-extrabold flex items-center justify-center text-xs">N</span>
+        <span class="font-bold text-slate-300">NovaMail Enterprise</span>
+        <span>— Bộ danh sách biến thể Mail 8.000 – 10.000 địa chỉ</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <span>Liên hệ: tangtienthu703@gmail.com</span>
+        <span>•</span>
+        <a href="https://t.me/novamails" target="_blank" rel="noopener" onclick="unlockTelegramGift()" class="text-sky-400 hover:underline">t.me/novamails</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. NHẠC NỀN + INTRO OVERLAY + TIẾNG CLICK
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicStatusText = document.getElementById('musicStatusText');
+    const introOverlay = document.getElementById('introOverlay');
+    let userManuallyMuted = false;
+    let audioCtx = null;
+
+    bgMusic.volume = 0.35;
+    bgMusic.autoplay = true;
+
+    function setMusicStateUI(stateText, isPlaying) {
+      musicStatusText.innerText = stateText;
+      if (isPlaying) {
+        musicToggleBtn.classList.remove('music-paused');
+      } else {
+        musicToggleBtn.classList.add('music-paused');
+      }
+    }
+
+    function setMusicVolume(val) {
+      bgMusic.volume = Math.max(0, Math.min(1, Number(val) / 100));
+    }
+
+    function dismissIntroOverlay() {
+      if (!introOverlay) return;
+      introOverlay.style.opacity = '0';
+      setTimeout(() => {
+        introOverlay.classList.add('hidden');
+      }, 250);
+    }
+
+    async function enterSiteWithMusic() {
+      userManuallyMuted = false;
+      dismissIntroOverlay();
+      await attemptAutoplay();
+    }
+
+    function enterSiteWithoutMusic() {
+      userManuallyMuted = true;
+      bgMusic.pause();
+      setMusicStateUI('Nhạc nền: Tắt', false);
+      dismissIntroOverlay();
+    }
+
+    async function attemptAutoplay() {
+      if (!bgMusic || userManuallyMuted || !bgMusic.paused) return;
+      try {
+        bgMusic.muted = false;
+        await bgMusic.play();
+        setMusicStateUI('Nhạc nền: Bật', true);
+      } catch (err) {
+        if (bgMusic.error) {
+          setMusicStateUI('Lỗi file nhạc', false);
+        } else {
+          setMusicStateUI('Tự phát khi tương tác', false);
+        }
+      }
+    }
+
+    function toggleBackgroundMusic() {
+      if (!bgMusic.paused) {
+        userManuallyMuted = true;
+        bgMusic.pause();
+        setMusicStateUI('Nhạc nền: Tắt', false);
+      } else {
+        userManuallyMuted = false;
+        attemptAutoplay();
+      }
+    }
+
+    bgMusic.addEventListener('playing', () => {
+      setMusicStateUI('Nhạc nền: Bật', true);
+      if (introOverlay && !introOverlay.classList.contains('hidden')) {
+        dismissIntroOverlay();
+      }
+    });
+    bgMusic.addEventListener('pause', () => {
+      if (!bgMusic.error) setMusicStateUI('Nhạc nền: Tắt', false);
+    });
+    bgMusic.addEventListener('error', () => setMusicStateUI('Lỗi file nhạc', false));
+
+    function playTechClickSound() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(920, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(340, audioCtx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.05);
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', attemptAutoplay);
+    window.addEventListener('load', attemptAutoplay);
+
+    ['pointerdown', 'keydown', 'touchstart'].forEach((evtName) => {
+      window.addEventListener(evtName, (e) => {
+        if (!userManuallyMuted && bgMusic.paused) {
+          attemptAutoplay();
+        }
+        if (evtName === 'pointerdown' && e.target) {
+          const interactiveEl = e.target.closest('button, a, select, input[type="range"]');
+          if (interactiveEl) {
+            playTechClickSound();
+          }
+        }
+      }, { passive: true });
+    });
+
+    // 2. ĐĂNG NHẬP THÀNH VIÊN & TỰ ĐIỀN FORM
+    const NOVAMAIL_AUTH_KEY = 'novamail_logged_user_v1';
+
+    function openAuthModal() {
+      const modal = document.getElementById('authModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderAuthState();
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyUserToOrderForm(user) {
+      if (!user) return;
+      const nameField = document.getElementById('customerNameInput');
+      const emailField = document.getElementById('customerEmailInput');
+      if (nameField && !nameField.value) nameField.value = user.name;
+      if (emailField && !emailField.value) emailField.value = user.email;
+    }
+
+    function renderAuthState() {
+      const raw = localStorage.getItem(NOVAMAIL_AUTH_KEY);
+      const user = raw ? JSON.parse(raw) : null;
+      const headerLabel = document.getElementById('authHeaderLabel');
+      const loginForm = document.getElementById('loginAccountForm');
+      const loggedInBox = document.getElementById('loggedInBox');
+
+      if (user && user.name) {
+        if (headerLabel) headerLabel.innerText = user.name;
+        if (loginForm) loginForm.classList.add('hidden');
+        if (loggedInBox) {
+          loggedInBox.classList.remove('hidden');
+          document.getElementById('activeUserName').innerText = user.name;
+          document.getElementById('activeUserEmail').innerText = user.email || '';
+        }
+        applyUserToOrderForm(user);
+      } else {
+        if (headerLabel) headerLabel.innerText = 'Đăng nhập';
+        if (loginForm) loginForm.classList.remove('hidden');
+        if (loggedInBox) loggedInBox.classList.add('hidden');
+      }
+    }
+
+    function handleAccountLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('loginNameInput').value.trim();
+      const email = document.getElementById('loginEmailInput').value.trim();
+      if (!name || !email) return;
+
+      const user = { name, email, loggedAt: Date.now() };
+      localStorage.setItem(NOVAMAIL_AUTH_KEY, JSON.stringify(user));
+
+      const nameField = document.getElementById('customerNameInput');
+      const emailField = document.getElementById('customerEmailInput');
+      if (nameField) nameField.value = name;
+      if (emailField) emailField.value = email;
+
+      renderAuthState();
+      closeAuthModal();
+      copyText(email, `Xin chào ${name}! Đã đăng nhập và điền sẵn thông tin.`);
+    }
+
+    function handleAccountLogout() {
+      localStorage.removeItem(NOVAMAIL_AUTH_KEY);
+      renderAuthState();
+    }
+
+    // 3. SINH THỬ 5 BIẾN THỂ DẤU CHẤM (LIVE ALIAS DEMO)
+    let latestSampleAliases = [];
+
+    function buildDotVariants(localPart, domainPart, limit = 5) {
+      const cleanLocal = (localPart || 'nguyenvanan123').replace(/\./g, '').trim() || 'nguyenvanan123';
+      const cleanDomain = (domainPart || 'gmail.com').trim() || 'gmail.com';
+      if (cleanLocal.length < 2) {
+        return [`${cleanLocal}.${cleanDomain}`];
+      }
+
+      const results = new Set();
+      const maxPos = cleanLocal.length - 1;
+      const totalMasks = 1 << maxPos;
+
+      for (let mask = 1; mask < totalMasks && results.size < limit; mask++) {
+        let built = '';
+        for (let i = 0; i < cleanLocal.length; i++) {
+          built += cleanLocal[i];
+          if (i < maxPos && ((mask >> i) & 1)) {
+            built += '.';
+          }
+        }
+        results.add(`${built}@${cleanDomain}`);
+      }
+
+      return Array.from(results);
+    }
+
+    function generateSampleAliases() {
+      const raw = (document.getElementById('sampleGmailInput').value || '').trim();
+      const parts = raw.split('@');
+      const localPart = parts[0] || 'nguyenvanan123';
+      const domainPart = parts[1] || 'gmail.com';
+
+      latestSampleAliases = buildDotVariants(localPart, domainPart, 5);
+      const listEl = document.getElementById('sampleAliasList');
+      listEl.innerHTML = latestSampleAliases
+        .map((mail, idx) => `<div class="truncate"><span class="text-cyan-400 mr-1.5">${idx + 1}.</span>${mail}</div>`)
+        .join('');
+    }
+
+    function copySampleAliases() {
+      if (!latestSampleAliases.length) generateSampleAliases();
+      copyText(latestSampleAliases.join('\n'), 'Đã sao chép 5 biến thể mẫu!');
+    }
+
+    // 4. FAQ ACCORDION
+    function toggleFaq(index) {
+      const body = document.getElementById('faqBody' + index);
+      const icon = document.getElementById('faqIcon' + index);
+      if (!body || !icon) return;
+      const isOpen = !body.classList.contains('hidden');
+      body.classList.toggle('hidden', isOpen);
+      icon.innerText = isOpen ? '+' : '−';
+    }
+
+    // 5. BẢNG GIÁ, ƯU ĐÃI SALE + TELEGRAM, TÓM TẮT ĐƠN & FORM NOVAMAIL
+    // Cách tính: giá gốc → trừ sale khai trương 25% → nếu đã bấm "Tham gia Telegram" thì trừ thêm 25% trên giá đã trừ sale
+    const SALE_RATE = 0.25;
+    const TELEGRAM_RATE = 0.25;
+    const BASE_PRICE_STARTER = 53500; // Gói 8.000 biến thể
+    const BASE_PRICE_PLUS = 80000;    // Gói 9.000 + 1.000 biến thể
+    const BASE_PRICE_MAX = 106500;     // Gói 10.000 biến thể
+    let hasJoinedTelegram = false;
+
+    const slider = document.getElementById('mailSlider');
+    const mailCountLabel = document.getElementById('mailCountLabel');
+    const cmdCount = document.getElementById('cmdCount');
+    const cmdDiscount = document.getElementById('cmdDiscount');
+    const estSalePrice = document.getElementById('estSalePrice');
+    const estOrigPrice = document.getElementById('estOrigPrice');
+    const estPriceLabel = document.getElementById('estPriceLabel');
+
+    function formatVND(num) {
+      return Math.round(num).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function roundTo500(num) {
+      return Math.round(num / 500) * 500;
+    }
+
+    // Tổng mức giảm đang áp dụng: 25% (sale) hoặc khoảng 44% (sale + Telegram)
+    function getTotalDiscountRate() {
+      const telegramRate = hasJoinedTelegram ? TELEGRAM_RATE : 0;
+      return 1 - (1 - SALE_RATE) * (1 - telegramRate);
+    }
+
+    function getDiscountPercentLabel() {
+      return Math.round(getTotalDiscountRate() * 100) + '%';
+    }
+
+    // Giá cuối cùng của một gói, tính từ giá gốc
+    function calcFinalPrice(originalPrice) {
+      const afterSale = roundTo500(originalPrice * (1 - SALE_RATE));
+      if (!hasJoinedTelegram) return afterSale;
+      return roundTo500(afterSale * (1 - TELEGRAM_RATE));
+    }
+
+    // Giá gốc nội suy theo số lượng: 8.000 → 53.500đ, 9.000 → 80.000đ, 10.000 → 106.500đ
+    function getOriginalPriceBySlider(val) {
+      if (val <= 9000) {
+        return BASE_PRICE_STARTER + ((val - 8000) / 1000) * 26500;
+      }
+      return BASE_PRICE_PLUS + ((val - 9000) / 1000) * 26500;
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+      const toast = document.getElementById('copyToast');
+      toast.innerText = '✅ ' + successMsg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    function copyOrderSummary() {
+      const name = (document.getElementById('customerNameInput').value || '').trim() || '(Chưa nhập)';
+      const email = (document.getElementById('customerEmailInput').value || '').trim() || '(Chưa nhập)';
+      const pkg = document.getElementById('packageSelect').value;
+      const promo = hasJoinedTelegram
+        ? `Sale 25% + Telegram 25% (tổng giảm ${getDiscountPercentLabel()})`
+        : 'Sale 25% (chưa tham gia Telegram)';
+      const note = (document.getElementById('orderNoteInput').value || '').trim() || '(Không có ghi chú)';
+
+      const summary = [
+        '📦 ĐƠN ĐĂNG KÝ NOVAMAIL',
+        `- Khách hàng/Telegram: ${name}`,
+        `- Email nhận file: ${email}`,
+        `- Gói chọn: ${pkg}`,
+        `- Ưu đãi: ${promo}`,
+        `- Ghi chú: ${note}`
+      ].join('\n');
+
+      copyText(summary, 'Đã copy tóm tắt đơn để gửi lên Telegram @novamails!');
+    }
+
+    // Bấm "Tham gia Telegram" → mở khóa ưu đãi giảm thêm 25%
+    function unlockTelegramGift() {
+      hasJoinedTelegram = true;
+      document.getElementById('unlockedCodeBox').classList.remove('hidden');
+      document.getElementById('telegramGateDesc').innerHTML =
+        '✅ Đã tham gia nhóm <strong class="text-white">https://t.me/novamails</strong>. Ưu đãi giảm thêm <strong class="text-emerald-300">25%</strong> đã được áp dụng vào bảng giá!';
+      updateAllPricesUI();
+    }
+
+    function updateSliderCalculator() {
+      const val = Number(slider.value);
+      const origPrice = roundTo500(getOriginalPriceBySlider(val));
+      const finalPrice = calcFinalPrice(origPrice);
+
+      mailCountLabel.innerText = val.toLocaleString('vi-VN') + ' Mail';
+      cmdCount.innerText = val;
+      cmdDiscount.innerText = getDiscountPercentLabel();
+
+      estPriceLabel.innerText = hasJoinedTelegram ? 'Giá sale -25% + Telegram -25%' : 'Giá sale (-25%)';
+      estOrigPrice.innerText = formatVND(origPrice);
+      estSalePrice.innerText = formatVND(finalPrice);
+    }
+
+    function updateAllPricesUI() {
+      const pct = getDiscountPercentLabel();
+      const joined = hasJoinedTelegram;
+
+      const pStarter = calcFinalPrice(BASE_PRICE_STARTER);
+      const pPlus = calcFinalPrice(BASE_PRICE_PLUS);
+      const pMax = calcFinalPrice(BASE_PRICE_MAX);
+
+      document.getElementById('price5k').innerText = formatVND(pStarter);
+      document.getElementById('sub5k').innerText = `8.000 biến thể (Tiết kiệm ${formatVND(BASE_PRICE_STARTER - pStarter)})`;
+
+      document.getElementById('price12k').innerText = formatVND(pPlus);
+      document.getElementById('sub12k').innerText = `9.000 + 1.000 biến thể (Tiết kiệm ${formatVND(BASE_PRICE_PLUS - pPlus)})`;
+
+      document.getElementById('price20k').innerText = formatVND(pMax);
+      document.getElementById('sub20k').innerText = `Trọn bộ 10.000 biến thể (Tiết kiệm ${formatVND(BASE_PRICE_MAX - pMax)})`;
+
+      document.querySelectorAll('.discount-badge').forEach(el => {
+        el.innerText = `-${pct}`;
+      });
+      document.getElementById('navDiscountTag').innerText = `-${pct}`;
+      document.getElementById('popularPill').innerText = `🔥 BÁN CHẠY NHẤT • GIẢM ${pct}`;
+      document.getElementById('consolePromoBadge').innerText = joined ? 'SALE -25% + TELE -25%' : 'SALE -25% ACTIVE';
+      document.getElementById('heroStatDiscount').innerText = `-${pct}`;
+      document.getElementById('heroStatDiscountSub').innerText = joined ? 'Sale 25% + Telegram 25%' : 'Khai trương (Tele thêm -25%)';
+      document.getElementById('heroStatStartPrice').innerText = formatVND(pStarter);
+      document.getElementById('heroSaleHighlight').innerText = formatVND(pStarter);
+      document.getElementById('formBadge').innerText = joined ? '✅ ĐÃ ÁP DỤNG SALE + TELEGRAM' : '🎉 ÁP DỤNG SALE 25%';
+      document.getElementById('submitBtnText').innerText = `Gửi đăng ký & Giữ ưu đãi Giảm ${pct}`;
+      document.getElementById('appliedDiscountHidden').value = joined
+        ? `Sale 25% + Telegram 25% (tổng giảm ${pct})`
+        : 'Sale 25% (chưa tham gia Telegram)';
+
+      document.getElementById('bannerBadge').innerText = joined ? '✅ ĐÃ GIẢM THÊM 25% TELEGRAM' : '🎉 SALE -25% KHAI TRƯƠNG';
+      document.getElementById('bannerText').innerHTML = joined
+        ? `Cảm ơn bạn đã tham gia Telegram! Giá các gói hiện chỉ còn <strong class="text-emerald-300">${formatVND(pStarter)} – ${formatVND(pMax)}</strong> (đã trừ sale 25% + Telegram 25%).`
+        : `Danh sách biến thể Mail quy mô <strong class="text-cyan-300">8.000 – 10.000 địa chỉ</strong> giá sale chỉ <strong class="text-amber-300">${formatVND(pStarter)} – ${formatVND(pMax)}</strong> • Tham gia Telegram <a href="https://t.me/novamails" target="_blank" rel="noopener" onclick="unlockTelegramGift()" class="text-sky-300 underline font-bold">@novamails</a> giảm thêm <strong class="text-emerald-300">25%</strong>!`;
+
+      document.getElementById('pricingTag').innerText = joined
+        ? `✅ ĐÃ ÁP DỤNG SALE 25% + TELEGRAM 25% • TỔNG GIẢM ${pct}`
+        : '🔥 SALE -25% KHAI TRƯƠNG • THAM GIA TELEGRAM GIẢM THÊM 25%';
+
+      const sel = document.getElementById('packageSelect');
+      const selectedIdx = sel.selectedIndex;
+      const optStarter = document.getElementById('optStarter');
+      const optBusiness = document.getElementById('optBusiness');
+      const optEnterprise = document.getElementById('optEnterprise');
+
+      optStarter.value = `Gói Starter - 8.000 Biến thể (Giảm ${pct}: ${formatVND(pStarter)})`;
+      optStarter.textContent = `Gói Starter — 8.000 Biến thể (${formatVND(pStarter)} • Giảm ${pct})`;
+
+      optBusiness.value = `Gói Plus - 9.000 Biến thể (Giảm ${pct}: ${formatVND(pPlus)})`;
+      optBusiness.textContent = `Gói Plus — 9.000 Biến thể + 1.000 (${formatVND(pPlus)} • Giảm ${pct})`;
+
+      optEnterprise.value = `Gói Max - 10.000 Biến thể (Giảm ${pct}: ${formatVND(pMax)})`;
+      optEnterprise.textContent = `Gói Max — 10.000 Biến thể (${formatVND(pMax)} • Giảm ${pct})`;
+
+      if (selectedIdx >= 0) sel.selectedIndex = selectedIdx;
+      updateSliderCalculator();
+    }
+
+    function selectPackageByTier(tier) {
+      if (tier === 'business') {
+        document.getElementById('packageSelect').value = document.getElementById('optBusiness').value;
+      } else if (tier === 'enterprise') {
+        document.getElementById('packageSelect').value = document.getElementById('optEnterprise').value;
+      } else {
+        document.getElementById('packageSelect').value = document.getElementById('optStarter').value;
+      }
+    }
+
+    function runSimulation() {
+      generateSampleAliases();
+      const line2 = document.getElementById('simLogLine2');
+      const val = Number(slider.value).toLocaleString('vi-VN');
+      const priceText = estSalePrice.innerText;
+      const pct = getDiscountPercentLabel();
+
+      line2.classList.remove('hidden');
+      line2.className = 'text-amber-400 pt-1.5';
+      line2.innerText = `⏳ Đang sinh mẫu ${val} biến thể (${priceText} • Giảm ${pct})...`;
+
+      setTimeout(() => {
+        line2.className = 'text-emerald-400 pt-1.5';
+        line2.innerText = `✓ Đã lọc trùng xong ${val} biến thể — sẵn sàng xuất file .TXT / .CSV.`;
+      }, 900);
+    }
+
+    function handleFormSubmit() {
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('statusMessage');
+      const pct = getDiscountPercentLabel();
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ Đang gửi thông tin đăng ký...</span>';
+
+      setTimeout(() => {
+        status.className = 'p-4 rounded-xl text-sm font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+        status.innerText = `✅ Đăng ký thành công! Đơn hàng ưu đãi Giảm ${pct} của bạn đã được gửi tới tangtienthu703@gmail.com.`;
+        status.classList.remove('hidden');
+
+        btn.disabled = false;
+        btn.innerHTML = `<span id="submitBtnText">Gửi đăng ký & Giữ ưu đãi Giảm ${pct}</span>`;
+        document.getElementById('registerForm').reset();
+        renderAuthState();
+        updateAllPricesUI();
+      }, 1500);
+    }
+
+    slider.addEventListener('input', updateSliderCalculator);
+
+    renderAuthState();
+    generateSampleAliases();
+    updateAllPricesUI();
+  </script>
+
+  <!-- 6. BỘ ĐẾM NGƯỜI THAM GIA -->
+  <script>
+    (async function initParticipantCounter() {
+      const countEl = document.getElementById('visitorCount');
+      if (!countEl) return;
+
+      const NAMESPACE = 'novamails-vn';
+      const KEY = 'participants-total';
+      const SESSION_KEY = `novamail_session_${NAMESPACE}_${KEY}`;
+      const CACHE_KEY = `novamail_cache_${NAMESPACE}_${KEY}`;
+
+      const alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
+      const apiUrl = alreadyCounted
+        ? `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`
+        : `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/up`;
+
+      try {
+        const res = await fetch(apiUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('API response not OK');
+
+        const data = await res.json();
+        const total = typeof data.count === 'number' ? data.count : 0;
+
+        countEl.textContent = total.toLocaleString('vi-VN');
+        localStorage.setItem(CACHE_KEY, String(total));
+
+        if (!alreadyCounted) {
+          sessionStorage.setItem(SESSION_KEY, '1');
+        }
+      } catch (err) {
+        let fallbackCount = Number(localStorage.getItem(CACHE_KEY) || '0');
+        if (!alreadyCounted) {
+          fallbackCount += 1;
+          localStorage.setItem(CACHE_KEY, String(fallbackCount));
+          sessionStorage.setItem(SESSION_KEY, '1');
+        }
+        countEl.textContent = fallbackCount.toLocaleString('vi-VN');
+      }
+    })();
+</script>
+
+<!-- Thông báo chào mừng -->
+<script>
+  alert("Chào mừng bạn đến với NovaMail Enterprise!");
+</script>
+
+</body>
+</html>
